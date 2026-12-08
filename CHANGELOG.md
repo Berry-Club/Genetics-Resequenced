@@ -1,3 +1,10 @@
+# 1.15.1
+
+### Fixed
+
+- Upped the duration of Night Vision from 10 seconds to 20 (#105)
+  - Apparently night vision flashing happens at exactly 10 seconds, which is perfectly inconvenient
+
 # 1.15.0
 
 ### Changed

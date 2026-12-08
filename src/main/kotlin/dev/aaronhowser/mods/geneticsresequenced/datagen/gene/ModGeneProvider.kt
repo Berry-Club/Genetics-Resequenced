@@ -426,7 +426,7 @@ object ModGeneProvider : RegistrySetBuilder() {
 				potionDetails = listOf(
 					PotionDetails(
 						effect = MobEffects.NIGHT_VISION,
-						duration = 200
+						duration = 400
 					)
 				)
 			)
