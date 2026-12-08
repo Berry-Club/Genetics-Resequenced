@@ -6,7 +6,6 @@ import dev.aaronhowser.mods.aaron.scheduler.SchedulerExtensions.scheduleTaskInTi
 import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
 import dev.aaronhowser.mods.geneticsresequenced.advancement.ModAdvancements
 import dev.aaronhowser.mods.geneticsresequenced.attachment.EffectiveGenesCache
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getEffectiveGenes
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.permanentGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.removeGene
 import dev.aaronhowser.mods.geneticsresequenced.data.GeneRequirements
@@ -17,6 +16,7 @@ import dev.aaronhowser.mods.geneticsresequenced.event.custom.GeneCooldownEvent
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.getName
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isGene
+import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.getEffectiveGenes
 import dev.aaronhowser.mods.geneticsresequenced.gene.behavior.AttributeGenes
 import dev.aaronhowser.mods.geneticsresequenced.gene.behavior.TickGenes
 import dev.aaronhowser.mods.geneticsresequenced.packet.server_to_client.GeneChangedPacket

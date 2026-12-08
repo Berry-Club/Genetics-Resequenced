@@ -1,7 +1,9 @@
 package dev.aaronhowser.mods.geneticsresequenced.entity.goals
 
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
+import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
+import kotlin.math.cos
+import kotlin.math.sin
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.entity.LivingEntity
@@ -9,8 +11,6 @@ import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal
 import net.minecraft.world.item.enchantment.EnchantmentHelper
-import kotlin.math.cos
-import kotlin.math.sin
 
 // https://github.com/Elenterius/Biomancy/blob/mc1.20.1/prod/src/main/java/com/github/elenterius/biomancy/entity/mob/ai/goal/FrenzyMeleeAttackGoal.java
 class FrenzyMeleeAttackGoal(

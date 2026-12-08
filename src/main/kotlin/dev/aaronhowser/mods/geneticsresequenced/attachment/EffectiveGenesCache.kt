@@ -1,14 +1,14 @@
 package dev.aaronhowser.mods.geneticsresequenced.attachment
 
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getActiveGenes
 import dev.aaronhowser.mods.geneticsresequenced.datamap.OverridingGenes
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
+import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.getActiveGenes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModAttachmentTypes
-import net.minecraft.core.Holder
-import net.minecraft.world.entity.LivingEntity
 import java.util.Collections
 import java.util.concurrent.atomic.AtomicLong
+import net.minecraft.core.Holder
+import net.minecraft.world.entity.LivingEntity
 
 class EffectiveGenesCache {
 

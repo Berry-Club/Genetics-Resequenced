@@ -1,8 +1,8 @@
 package dev.aaronhowser.mods.geneticsresequenced.gene.behavior
 
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getEffectiveGenes
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.permanentGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
+import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.getEffectiveGenes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModAttributes
 import net.minecraft.core.Holder
 import net.minecraft.world.entity.LivingEntity

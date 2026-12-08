@@ -3,13 +3,12 @@ package dev.aaronhowser.mods.geneticsresequenced.attachment
 import com.mojang.serialization.Codec
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isHolder
 import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
-import dev.aaronhowser.mods.geneticsresequenced.attachment.TemporaryGenesData.Companion.temporaryGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.event.custom.GeneChangeEvent
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
-import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isHelixOnly
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isNegative
+import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.hasGene
 import dev.aaronhowser.mods.geneticsresequenced.packet.server_to_client.SetGenesPacket
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModAttachmentTypes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
@@ -18,13 +17,10 @@ import net.minecraft.core.HolderLookup
 import net.minecraft.core.HolderSet
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
 import thedarkcolour.kotlinforforge.neoforge.forge.FORGE_BUS
-import kotlin.contracts.ExperimentalContracts
-import kotlin.contracts.contract
 
 
 data class GenesData(
@@ -54,32 +50,6 @@ data class GenesData(
 			private set(value) {
 				this.setData(ModAttachmentTypes.GENES, GenesData(value))
 			}
-
-		@JvmStatic
-		fun LivingEntity.getActiveGenes(): Set<Holder<Gene>> {
-			return this.permanentGeneHolders + this.temporaryGeneHolders
-		}
-
-		@JvmStatic
-		fun LivingEntity.getEffectiveGenes(): Set<Holder<Gene>> {
-			return this.getData(ModAttachmentTypes.EFFECTIVE_GENES).getGenes(this)
-		}
-
-		@JvmStatic
-		@OptIn(ExperimentalContracts::class)
-		fun Entity.hasEffectiveGene(gene: Holder<Gene>): Boolean {
-			contract { returns(true) implies (this@hasEffectiveGene is LivingEntity) }
-			if (this !is LivingEntity) return false
-			return gene in this.getEffectiveGenes()
-		}
-
-		@JvmStatic
-		@OptIn(ExperimentalContracts::class)
-		fun Entity.hasEffectiveGene(geneKey: ResourceKey<Gene>): Boolean {
-			contract { returns(true) implies (this@hasEffectiveGene is LivingEntity) }
-			val holder = ModGenes.fromResourceKey(registryAccess(), geneKey) ?: return false
-			return this.hasEffectiveGene(holder)
-		}
 
 		@JvmStatic
 		fun LivingEntity.addGene(newGeneHolder: Holder<Gene>): Boolean {
@@ -180,42 +150,6 @@ data class GenesData(
 		fun LivingEntity.removeGene(removedGeneKey: ResourceKey<Gene>): Boolean {
 			val holder = ModGenes.fromResourceKey(registryAccess(), removedGeneKey) ?: return false
 			return this.removeGene(holder)
-		}
-
-		@JvmStatic
-		@OptIn(ExperimentalContracts::class)
-		fun Entity.hasPermanentGene(gene: Holder<Gene>): Boolean {
-			contract { returns(true) implies (this@hasPermanentGene is LivingEntity) }
-			if (gene.isDisabled || this !is LivingEntity) return false
-
-			return gene in this.permanentGeneHolders
-		}
-
-		@JvmStatic
-		@OptIn(ExperimentalContracts::class)
-		fun Entity.hasGene(gene: Holder<Gene>): Boolean {
-			contract { returns(true) implies (this@hasGene is LivingEntity) }
-			if (gene.isDisabled || this !is LivingEntity) return false
-
-			return gene in this.permanentGeneHolders || gene in this.temporaryGeneHolders
-		}
-
-		@JvmStatic
-		@OptIn(ExperimentalContracts::class)
-		fun Entity.hasGene(geneKey: ResourceKey<Gene>): Boolean {
-			contract { returns(true) implies (this@hasGene is LivingEntity) }
-
-			val holder = ModGenes.fromResourceKey(registryAccess(), geneKey) ?: return false
-			return this.hasGene(holder)
-		}
-
-		@JvmStatic
-		fun Collection<Holder<Gene>>.containsGene(geneKey: ResourceKey<Gene>): Boolean {
-			for (geneHolder in this) {
-				if (geneHolder.key == geneKey) return true
-			}
-
-			return false
 		}
 
 		@JvmStatic

@@ -3,9 +3,6 @@ package dev.aaronhowser.mods.geneticsresequenced.compatibility.kubejs
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns.Companion.geneCooldowns
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.addGene
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getActiveGenes
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasPermanentGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.permanentGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.removeGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.TemporaryGenesData.Companion.addTemporaryGene
@@ -16,6 +13,9 @@ import dev.aaronhowser.mods.geneticsresequenced.attachment.TemporaryGenesData.Co
 import dev.aaronhowser.mods.geneticsresequenced.compatibility.kubejs.kube_event.*
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isGene
+import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.getActiveGenes
+import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.hasPermanentGene
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes.getHolderOrThrow
 import dev.latvian.mods.kubejs.event.EventGroup
