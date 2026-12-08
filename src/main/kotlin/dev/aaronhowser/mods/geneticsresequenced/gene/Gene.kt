@@ -72,11 +72,13 @@ data class Gene(
 		return this.allowedEntities.any { it.value() == entityType }
 	}
 
-	fun setAttributeModifiers(livingEntity: LivingEntity, isAdding: Boolean) {
+	fun setAttributeModifiers(livingEntity: LivingEntity, isAdding: Boolean, reportMissingAttribute: Boolean = true) {
 		for ((attribute, modifier) in attributeModifiers) {
 			val attributeInstance = livingEntity.getAttribute(attribute)
 
 			if (attributeInstance == null) {
+				if (!reportMissingAttribute) continue
+
 				livingEntity.tell(
 					Component.literal("A Gene tried to modify an attribute ${attribute.key} that you don't have!")
 				)

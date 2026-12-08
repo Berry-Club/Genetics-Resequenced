@@ -66,9 +66,14 @@ object ClientEvents {
 	}
 
 	@SubscribeEvent
+	fun onClientTick(event: ClientTickEvent.Post) {
+		ClientUtil.updateCringeLanguage()
+	}
+
+	@SubscribeEvent
 	fun onLeaveServer(event: ClientPlayerNetworkEvent.LoggingOut) {
 		ClientUtil.addSkinLayersBack()
-		ClientUtil.handleCringe(false, 0)
+		ClientUtil.resetCringeLanguage()
 	}
 
 	@SubscribeEvent

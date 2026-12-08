@@ -1,6 +1,6 @@
 package dev.aaronhowser.mods.geneticsresequenced.entity.goals
 
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
@@ -20,11 +20,11 @@ class FrenzyMeleeAttackGoal(
 ) : MeleeAttackGoal(mob, speedModifier, followingTargetEvenIfNotSeen) {
 
 	override fun canUse(): Boolean {
-		return super.canUse() && mob.hasGene(ModGenes.FRENZIED)
+		return super.canUse() && mob.hasEffectiveGene(ModGenes.FRENZIED)
 	}
 
 	override fun canContinueToUse(): Boolean {
-		if (!mob.hasGene(ModGenes.FRENZIED)) {
+		if (!mob.hasEffectiveGene(ModGenes.FRENZIED)) {
 			stop()
 			return false
 		}

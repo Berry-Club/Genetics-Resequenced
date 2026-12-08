@@ -5,6 +5,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isHolder
 import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
 import dev.aaronhowser.mods.geneticsresequenced.attachment.TemporaryGenesData.Companion.temporaryGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
+import dev.aaronhowser.mods.geneticsresequenced.datamap.OverridingGenes
 import dev.aaronhowser.mods.geneticsresequenced.event.custom.GeneChangeEvent
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
@@ -58,6 +59,41 @@ data class GenesData(
 		@JvmStatic
 		fun LivingEntity.getActiveGenes(): Set<Holder<Gene>> {
 			return this.permanentGeneHolders + this.temporaryGeneHolders
+		}
+
+		@JvmStatic
+		fun LivingEntity.getEffectiveGenes(): Set<Holder<Gene>> {
+			val effectiveGenes = mutableSetOf<Holder<Gene>>()
+			val overriddenGenes = mutableSetOf<Holder<Gene>>()
+
+			for (geneHolder in this.getActiveGenes()) {
+				if (geneHolder.isDisabled) continue
+
+				effectiveGenes.add(geneHolder)
+				val overrides = geneHolder.getData(OverridingGenes.DATA_MAP) ?: continue
+				for (overriddenGene in overrides.inferiorGenes) {
+					if (overriddenGene != geneHolder) overriddenGenes.add(overriddenGene)
+				}
+			}
+
+			effectiveGenes.removeAll(overriddenGenes)
+			return effectiveGenes
+		}
+
+		@JvmStatic
+		@OptIn(ExperimentalContracts::class)
+		fun Entity.hasEffectiveGene(gene: Holder<Gene>): Boolean {
+			contract { returns(true) implies (this@hasEffectiveGene is LivingEntity) }
+			if (!this.hasGene(gene)) return false
+			return gene in this.getEffectiveGenes()
+		}
+
+		@JvmStatic
+		@OptIn(ExperimentalContracts::class)
+		fun Entity.hasEffectiveGene(geneKey: ResourceKey<Gene>): Boolean {
+			contract { returns(true) implies (this@hasEffectiveGene is LivingEntity) }
+			val holder = ModGenes.fromResourceKey(registryAccess(), geneKey) ?: return false
+			return this.hasEffectiveGene(holder)
 		}
 
 		@JvmStatic

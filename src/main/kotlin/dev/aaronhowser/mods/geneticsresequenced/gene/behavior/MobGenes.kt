@@ -2,7 +2,7 @@ package dev.aaronhowser.mods.geneticsresequenced.gene.behavior
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isEntity
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.addGene
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.permanentGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.entity.goals.FrenzyMeleeAttackGoal
 import dev.aaronhowser.mods.geneticsresequenced.entity.goals.FrenzyTargetGoal
@@ -34,8 +34,8 @@ object MobGenes {
 		val level = parentA.level() as? ServerLevel ?: return
 
 		var extraBabies = 0
-		if (parentA.hasGene(ModGenes.FERTILE)) extraBabies++
-		if (parentB.hasGene(ModGenes.FERTILE)) extraBabies++
+		if (parentA.hasEffectiveGene(ModGenes.FERTILE)) extraBabies++
+		if (parentB.hasEffectiveGene(ModGenes.FERTILE)) extraBabies++
 		if (extraBabies == 0) return
 
 		isFertileCloning = true
@@ -72,7 +72,7 @@ object MobGenes {
 
 	@JvmStatic
 	fun shouldPlacidCancelTargetGoal(goal: TargetGoal): Boolean {
-		return goal.mob.hasGene(ModGenes.PLACID)
+		return goal.mob.hasEffectiveGene(ModGenes.PLACID)
 	}
 
 	// https://github.com/Elenterius/Biomancy/blob/mc1.20.1/prod/src/main/java/com/github/elenterius/biomancy/serum/FrenzySerum.java#L99
@@ -101,11 +101,11 @@ object MobGenes {
 
 	@JvmStatic
 	fun beeRequiredPollinationTime(bee: Bee): Int {
-		if (bee.hasGene(ModGenes.BOUNTIFUL_TWO)) {
+		if (bee.hasEffectiveGene(ModGenes.BOUNTIFUL_TWO)) {
 			return 100
 		}
 
-		if (bee.hasGene(ModGenes.BOUNTIFUL)) {
+		if (bee.hasEffectiveGene(ModGenes.BOUNTIFUL)) {
 			return 200
 		}
 
@@ -126,7 +126,7 @@ object MobGenes {
 				AvoidEntityGoal(
 					entity,
 					LivingEntity::class.java,
-					{ otherEntity: LivingEntity -> otherEntity.hasGene(gene) },
+					{ otherEntity: LivingEntity -> otherEntity.hasEffectiveGene(gene) },
 					12.0f,
 					1.2,
 					1.6,

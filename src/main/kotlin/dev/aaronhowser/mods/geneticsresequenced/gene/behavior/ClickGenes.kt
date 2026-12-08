@@ -8,7 +8,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.nextRange
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.setUnit
 import dev.aaronhowser.mods.geneticsresequenced.advancement.ModAdvancements
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.removeGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModLanguageProvider.Companion.toComponent
@@ -50,7 +50,7 @@ object ClickGenes {
 		val clickedWithShears = event.itemStack.isItem(Tags.Items.TOOLS_SHEAR)
 		if (!clickedWithShears) return
 
-		if (!target.hasGene(ModGenes.WOOLY)) return
+		if (!target.hasEffectiveGene(ModGenes.WOOLY)) return
 
 		val newlySheared = GeneCooldowns.addCooldown(
 			target,
@@ -99,7 +99,7 @@ object ClickGenes {
 	fun handleWoolySelf(event: PlayerInteractEvent.RightClickItem) {
 		val player = event.entity as? ServerPlayer ?: return
 		if (!player.isCrouching) return
-		if (!player.hasGene(ModGenes.WOOLY)) return
+		if (!player.hasEffectiveGene(ModGenes.WOOLY)) return
 
 		val clickedWithShears = event.itemStack.isItem(Tags.Items.TOOLS_SHEAR)
 		if (!clickedWithShears) return
@@ -149,7 +149,7 @@ object ClickGenes {
 
 	fun handleMeatyOther(event: PlayerInteractEvent.EntityInteract) {
 		val target = event.target as? LivingEntity ?: return
-		if (!target.hasGene(ModGenes.MEATY)) return
+		if (!target.hasEffectiveGene(ModGenes.MEATY)) return
 
 		val level = target.level()
 		if (level.isClientSide) return
@@ -203,7 +203,7 @@ object ClickGenes {
 		val level = player.level()
 
 		if (!player.isCrouching
-			|| !player.hasGene(ModGenes.MEATY)
+			|| !player.hasEffectiveGene(ModGenes.MEATY)
 			|| level.isClientSide
 		) return
 
@@ -256,7 +256,7 @@ object ClickGenes {
 			is Cow, is Goat -> return
 		}
 
-		if (!target.hasGene(ModGenes.MILKY)) return
+		if (!target.hasEffectiveGene(ModGenes.MILKY)) return
 
 		val clickedWithBucket = event.itemStack.isItem(Items.BUCKET)
 		if (!clickedWithBucket) return
@@ -306,7 +306,7 @@ object ClickGenes {
 		val clickedWithBucket = event.itemStack.isItem(Items.BUCKET)
 		if (!clickedWithBucket) return
 
-		if (!player.hasGene(ModGenes.MILKY)) return
+		if (!player.hasEffectiveGene(ModGenes.MILKY)) return
 
 		val newlyMilked = GeneCooldowns.addCooldown(
 			player,
@@ -341,7 +341,7 @@ object ClickGenes {
 
 	fun shootFireball(event: PlayerInteractEvent.RightClickItem) {
 		val player = event.entity
-		if (!player.hasGene(ModGenes.SHOOT_FIREBALLS)) return
+		if (!player.hasEffectiveGene(ModGenes.SHOOT_FIREBALLS)) return
 
 		if (!player.isCrouching) return
 		if (!event.itemStack.isItem(ModItemTagsProvider.ACTIVATES_SHOOT_FIREBALL_GENE)) return
@@ -374,7 +374,7 @@ object ClickGenes {
 		if (event.itemStack.isNotEmpty()) return
 
 		val player = event.entity
-		if (!player.hasGene(ModGenes.EAT_GRASS)) return
+		if (!player.hasEffectiveGene(ModGenes.EAT_GRASS)) return
 
 		val isHungry = player.foodData.foodLevel < 20
 		if (!isHungry) return
@@ -416,7 +416,7 @@ object ClickGenes {
 
 		val player = event.entity
 
-		if (!player.hasGene(ModGenes.CRINGE)) return
+		if (!player.hasEffectiveGene(ModGenes.CRINGE)) return
 
 		val cringe = ModGenes.CRINGE.getHolderOrThrow(event.entity.registryAccess())
 		player.removeGene(cringe)
@@ -428,7 +428,7 @@ object ClickGenes {
 	fun handleInfinityGetProjectile(event: LivingGetProjectileEvent) {
 		val player = event.entity as? Player ?: return
 
-		if (!player.hasGene(ModGenes.INFINITY)) return
+		if (!player.hasEffectiveGene(ModGenes.INFINITY)) return
 
 		if (event.projectileItemStack.isNotEmpty()) return
 

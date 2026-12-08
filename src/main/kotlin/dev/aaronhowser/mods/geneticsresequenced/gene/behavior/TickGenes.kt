@@ -3,7 +3,8 @@ package dev.aaronhowser.mods.geneticsresequenced.gene.behavior
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isEntity
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getActiveGenes
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getEffectiveGenes
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
 import dev.aaronhowser.mods.geneticsresequenced.block_entity.AntiFieldBlockEntity
 import dev.aaronhowser.mods.geneticsresequenced.config.ClientConfig
@@ -12,9 +13,7 @@ import dev.aaronhowser.mods.geneticsresequenced.datagen.datapack.ModDamageTypePr
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModLanguageProvider.Companion.toComponent
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModTooltipLang
 import dev.aaronhowser.mods.geneticsresequenced.datagen.tag.ModItemTagsProvider
-import dev.aaronhowser.mods.geneticsresequenced.datamap.OverridingGenes
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
-import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isGene
 import dev.aaronhowser.mods.geneticsresequenced.item.AntiFieldOrbItem
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModBlocks
@@ -40,7 +39,7 @@ object TickGenes {
 	fun handleTickGenes(entity: LivingEntity) {
 		if (entity !is Mob && entity !is Player) return
 
-		val genes = entity.getActiveGenes()
+		val genes = entity.getEffectiveGenes()
 
 		handleBioluminescence(entity, genes)
 		handlePhotosynthesis(entity, genes)
@@ -58,10 +57,11 @@ object TickGenes {
 		val passiveCooldown = ServerConfig.CONFIG.passivesCheckCooldown.get()
 		if (entity.tickCount % passiveCooldown != 0) return
 
+		AttributeGenes.updateModifiers(entity, genes)
+
 		val potionGenes = mutableListOf<Holder<Gene>>()
 
 		for (geneHolder in genes) {
-			if (geneHolder.isDisabled) continue
 
 			if (geneHolder.value().potions.isNotEmpty()) potionGenes.add(geneHolder)
 
@@ -172,14 +172,7 @@ object TickGenes {
 	) {
 		if (genesWithPotions.isEmpty()) return
 
-		val inferiorGenes = mutableSetOf<Holder<Gene>>()
 		for (geneHolder in genesWithPotions) {
-			val overridingGenes = geneHolder.getData(OverridingGenes.DATA_MAP) ?: continue
-			inferiorGenes.addAll(overridingGenes.inferiorGenes)
-		}
-
-		for (geneHolder in genesWithPotions) {
-			if (geneHolder in inferiorGenes) continue
 
 			for (genePotion in geneHolder.value().potions) {
 				val existingEffect = entity.getEffect(genePotion.effect)
@@ -276,7 +269,7 @@ object TickGenes {
 		if (!ClientConfig.CONFIG.itemMagnetBlacklistTooltip.get()) return
 
 		val player = event.entity ?: return
-		if (!player.hasGene(ModGenes.ITEM_MAGNET)) return
+		if (!player.hasEffectiveGene(ModGenes.ITEM_MAGNET)) return
 
 		val item = event.itemStack
 		if (!item.isItem(ModItemTagsProvider.MAGNET_ITEM_BLACKLIST)) return

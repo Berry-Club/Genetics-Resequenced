@@ -8,15 +8,14 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.status
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.withHoverText
 import dev.aaronhowser.mods.aaron.scheduler.SchedulerExtensions.scheduleTaskInTicks
 import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getActiveGenes
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getEffectiveGenes
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ClientConfig
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModLanguageProvider.Companion.toComponent
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModMessageLang
-import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
 import dev.aaronhowser.mods.geneticsresequenced.gene.behavior.OtherGenes
 import dev.aaronhowser.mods.geneticsresequenced.item.components.SpecificEntityItemComponent
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
-import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes.getHolderOrThrow
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModItems
 import net.minecraft.client.Minecraft
 import net.minecraft.client.Options
@@ -73,17 +72,26 @@ object ClientUtil {
 		}
 
 	private var nonCringeLanguage: String? = null
-	fun handleCringe(
+	private var hadEffectiveCringe = false
+
+	fun updateCringeLanguage() {
+		val localPlayer = AaronClientUtil.localPlayer ?: return
+		val hasEffectiveCringe = localPlayer.hasEffectiveGene(ModGenes.CRINGE)
+		if (hasEffectiveCringe == hadEffectiveCringe) return
+
+		hadEffectiveCringe = hasEffectiveCringe
+		handleCringe(hasEffectiveCringe)
+	}
+
+	fun resetCringeLanguage() {
+		hadEffectiveCringe = false
+		handleCringe(false, 0)
+	}
+
+	private fun handleCringe(
 		wasAdded: Boolean,
 		countdownSeconds: Int = 10
 	) {
-		//TODO: Make sure this actually works
-		val access = this.localRegistryAccess
-		if (access != null) {
-			val cringe = ModGenes.CRINGE.getHolderOrThrow(access)
-			if (cringe.isDisabled) return
-		}
-
 		if (ClientConfig.CONFIG.disableCringeLangChange.get()) {
 			GeneticsResequenced.LOGGER.info("Cringe language-changing is disabled in the config!")
 			return
@@ -166,7 +174,7 @@ object ClientUtil {
 	fun shouldHidePotionInInventory(mobEffectInstance: MobEffectInstance): Boolean {
 		val localPlayer = AaronClientUtil.localPlayer ?: return false
 
-		val playerGeneHolders = localPlayer.getActiveGenes()
+		val playerGeneHolders = localPlayer.getEffectiveGenes()
 
 		for (geneHolder in playerGeneHolders) {
 			val genePotions = geneHolder.value().potionDetails

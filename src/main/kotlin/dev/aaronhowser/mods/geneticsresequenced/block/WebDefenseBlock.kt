@@ -1,6 +1,6 @@
 package dev.aaronhowser.mods.geneticsresequenced.block
 
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes.getHolderOrThrow
@@ -42,7 +42,7 @@ class WebDefenseBlock : Block(Properties.ofFullCopy(Blocks.COBWEB)) {
 				val webWalker = ModGenes.WEB_WALKER.getHolderOrThrow(level.registryAccess())
 				val webDefense = ModGenes.WEB_DEFENSE.getHolderOrThrow(level.registryAccess())
 
-				if (entity.hasGene(webWalker) || entity.hasGene(webDefense)) {
+				if (entity.hasEffectiveGene(webWalker) || entity.hasEffectiveGene(webDefense)) {
 					return
 				}
 			}

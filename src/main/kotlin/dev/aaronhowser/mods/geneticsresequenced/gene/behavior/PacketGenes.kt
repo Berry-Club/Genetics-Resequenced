@@ -2,7 +2,7 @@ package dev.aaronhowser.mods.geneticsresequenced.gene.behavior
 
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.toVec3
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
 import net.minecraft.core.BlockPos
@@ -18,7 +18,7 @@ object PacketGenes {
 
 	@Suppress("MoveVariableDeclarationIntoWhen")
 	fun teleport(player: ServerPlayer) {
-		if (!player.hasGene(ModGenes.TELEPORT)) return
+		if (!player.hasEffectiveGene(ModGenes.TELEPORT)) return
 
 		val putOnCooldown = GeneCooldowns.addCooldown(
 			player,
@@ -71,7 +71,7 @@ object PacketGenes {
 	}
 
 	fun dragonBreath(player: ServerPlayer) {
-		if (!player.hasGene(ModGenes.DRAGON_BREATH)) return
+		if (!player.hasEffectiveGene(ModGenes.DRAGON_BREATH)) return
 
 		val putOnCooldown = GeneCooldowns.addCooldown(
 			player,

@@ -1,6 +1,6 @@
 package dev.aaronhowser.mods.geneticsresequenced.entity.goals
 
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
@@ -16,11 +16,11 @@ class FrenzyTargetGoal<T : LivingEntity> : NearestAttackableTargetGoal<T> {
 	)
 
 	override fun canUse(): Boolean {
-		return mob.hasGene(ModGenes.FRENZIED) && super.canUse()
+		return mob.hasEffectiveGene(ModGenes.FRENZIED) && super.canUse()
 	}
 
 	override fun canContinueToUse(): Boolean {
-		if (!mob.hasGene(ModGenes.FRENZIED)) {
+		if (!mob.hasEffectiveGene(ModGenes.FRENZIED)) {
 			stop()
 			return false
 		}

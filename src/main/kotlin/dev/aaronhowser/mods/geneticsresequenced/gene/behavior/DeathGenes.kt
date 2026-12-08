@@ -3,7 +3,7 @@ package dev.aaronhowser.mods.geneticsresequenced.gene.behavior
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.nextRange
 import dev.aaronhowser.mods.geneticsresequenced.advancement.ModAdvancements
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory.Companion.clearSavedInventory
 import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory.Companion.getSavedInventory
 import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory.Companion.saveInventory
@@ -38,7 +38,7 @@ object DeathGenes {
 			|| level.levelData.isHardcore
 		) return
 
-		if (!player.hasGene(ModGenes.KEEP_INVENTORY)) return
+		if (!player.hasEffectiveGene(ModGenes.KEEP_INVENTORY)) return
 
 		val playerItems =
 			(player.inventory.items + player.inventory.armor + player.inventory.offhand).filter { !it.isEmpty }
@@ -69,7 +69,7 @@ object DeathGenes {
 
 	fun handleEmeraldHeart(event: LivingDeathEvent) {
 		val entity = event.entity
-		if (!entity.hasGene(ModGenes.EMERALD_HEART)) return
+		if (!entity.hasEffectiveGene(ModGenes.EMERALD_HEART)) return
 
 		if (entity !is Player) {
 			val itemEntity = ItemEntity(entity.level(), entity.x, entity.y, entity.z, ItemStack(Items.EMERALD, 1))
@@ -95,7 +95,7 @@ object DeathGenes {
 
 	fun handleExplosiveExit(event: LivingDeathEvent) {
 		val entity = event.entity
-		if (!entity.hasGene(ModGenes.EXPLOSIVE_EXIT)) return
+		if (!entity.hasEffectiveGene(ModGenes.EXPLOSIVE_EXIT)) return
 
 		val shouldExplode = if (entity !is Player) {
 			true
@@ -147,7 +147,7 @@ object DeathGenes {
 		if (event.isCanceled) return
 
 		val entity = event.entity
-		if (!entity.hasGene(ModGenes.SLIMY_DEATH)) return
+		if (!entity.hasEffectiveGene(ModGenes.SLIMY_DEATH)) return
 
 		val putOnCooldown = GeneCooldowns.addCooldown(
 			entity,

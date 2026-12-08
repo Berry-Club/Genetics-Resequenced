@@ -3,7 +3,7 @@ package dev.aaronhowser.mods.geneticsresequenced.item
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.getFirstItemStack
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isClientSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModDataComponents
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
@@ -66,7 +66,7 @@ class DragonHealthCrystal(properties: Properties) : Item(properties) {
 
 			if (event.container.newDamage <= 0f) return
 			if (entity.isClientSide) return
-			if (!entity.hasGene(ModGenes.ENDER_DRAGON_HEALTH)) return
+			if (!entity.hasEffectiveGene(ModGenes.ENDER_DRAGON_HEALTH)) return
 
 			val crystalStack = if (entity is Player) {
 				entity.getFirstItemStack { it.isItem(ModItems.DRAGON_HEALTH_CRYSTAL) }

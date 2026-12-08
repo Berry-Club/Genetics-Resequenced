@@ -5,6 +5,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.chance
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isBlock
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.random
 import dev.aaronhowser.mods.aaron.scheduler.SchedulerExtensions.scheduleTaskInTicks
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModLanguageProvider.Companion.toComponent
@@ -38,7 +39,7 @@ object OtherGenes {
 	fun handleEmeraldHeart(event: ServerChatEvent) {
 		val player = event.player
 
-		if (player.hasGene(ModGenes.EMERALD_HEART)) {
+		if (player.hasEffectiveGene(ModGenes.EMERALD_HEART)) {
 			if (!player.random.chance(ServerConfig.CONFIG.emeraldHeartChatChance.get())) return
 
 			player.level().playSound(
@@ -54,7 +55,7 @@ object OtherGenes {
 
 	fun handleChatterbox(event: ServerChatEvent) {
 		val player = event.player
-		if (!player.hasGene(ModGenes.CHATTERBOX)) return
+		if (!player.hasEffectiveGene(ModGenes.CHATTERBOX)) return
 
 		val message = event.message
 
@@ -116,7 +117,7 @@ object OtherGenes {
 
 	fun handleCringeChat(event: ServerChatEvent) {
 		val player = event.player
-		if (!player.hasGene(ModGenes.CRINGE)) return
+		if (!player.hasEffectiveGene(ModGenes.CRINGE)) return
 
 		val input = event.message.string
 		event.message = Component.literal(uwufyString(input))
@@ -124,7 +125,7 @@ object OtherGenes {
 
 	fun handleSlimyChat(event: ServerChatEvent) {
 		val player = event.player
-		if (!player.hasGene(ModGenes.SLIMY_DEATH)) return
+		if (!player.hasEffectiveGene(ModGenes.SLIMY_DEATH)) return
 
 		val nearbySupportSlimes = player.level().getEntities(
 			player,
@@ -196,7 +197,7 @@ object OtherGenes {
 	fun shouldClingToCeiling(entity: LivingEntity): Boolean {
 		if (!entity.isShiftKeyDown) return false
 
-		if (!entity.hasGene(ModGenes.WALL_CLIMBING)) return false
+		if (!entity.hasEffectiveGene(ModGenes.WALL_CLIMBING)) return false
 
 		val entityAabb = entity.boundingBox
 		val shrunkenAabb = entityAabb.deflate(entityAabb.xsize * 0.2, 0.0, entityAabb.zsize * 0.2)
@@ -220,7 +221,7 @@ object OtherGenes {
 
 	fun shouldMobGlowFromMobSight(entityToGlow: LivingEntity): Boolean {
 		val localPlayer = AaronClientUtil.localPlayer ?: return false
-		if (!localPlayer.hasGene(ModGenes.MOB_SIGHT)) return false
+		if (!localPlayer.hasEffectiveGene(ModGenes.MOB_SIGHT)) return false
 
 		return entityToGlow.position().closerThan(localPlayer.position(), ServerConfig.CONFIG.mobSightRadius.get())
 	}
@@ -230,7 +231,7 @@ object OtherGenes {
 		if (entity !is LivingEntity) return false
 
 		if (state.isBlock(Blocks.COBWEB)) {
-			if (entity.hasGene(ModGenes.WEB_WALKER)) {
+			if (entity.hasEffectiveGene(ModGenes.WEB_WALKER)) {
 				return true
 			}
 		}

@@ -6,7 +6,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isServerSide
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.putUuidIfNotNull
 import dev.aaronhowser.mods.aaron.scheduler.SchedulerExtensions.scheduleTaskInTicks
 import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModLanguageProvider.Companion.toComponent
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModMessageLang
@@ -81,7 +81,7 @@ class SupportSlime(
 			this.boundingBox.inflate(10.0)
 		).sortedByDescending { distanceToSqr(it) }
 
-		val owner = nearbyLivingEntities.firstOrNull { it.hasGene(ModGenes.SLIMY_DEATH) }
+		val owner = nearbyLivingEntities.firstOrNull { it.hasEffectiveGene(ModGenes.SLIMY_DEATH) }
 		if (owner != null) {
 			ownerUuid = owner.uuid
 		} else {
@@ -223,7 +223,7 @@ class SupportSlime(
 
 			if (!item.isItem(ModItems.FRIENDLY_SLIME_SPAWN_EGG.get())) return
 
-			if (!player.hasGene(ModGenes.SLIMY_DEATH)) {
+			if (!player.hasEffectiveGene(ModGenes.SLIMY_DEATH)) {
 				player.sendSystemMessage(
 					ModMessageLang.SUPPORT_SLIME_CREATIVE.toComponent(
 						Gene.getNameComponent(

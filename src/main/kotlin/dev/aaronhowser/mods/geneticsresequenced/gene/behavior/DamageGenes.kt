@@ -4,7 +4,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.chance
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isDamageSource
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isNotEmpty
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.item.DragonHealthCrystal
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModBlocks
@@ -31,7 +31,7 @@ object DamageGenes {
 		if (!event.source.`is`(DamageTypes.FALL)) return
 
 		val entity = event.entity
-		if (entity.hasGene(ModGenes.NO_FALL_DAMAGE)) {
+		if (entity.hasEffectiveGene(ModGenes.NO_FALL_DAMAGE)) {
 			event.isInvulnerable = true
 		}
 	}
@@ -40,7 +40,7 @@ object DamageGenes {
 		if (!event.source.isDamageSource(DamageTypes.WITHER)) return
 
 		val entity = event.entity
-		if (entity.hasGene(ModGenes.WITHER_PROOF)) {
+		if (entity.hasEffectiveGene(ModGenes.WITHER_PROOF)) {
 			entity.removeEffect(MobEffects.WITHER)
 			event.isInvulnerable = true
 		}
@@ -50,7 +50,7 @@ object DamageGenes {
 		if (!event.source.isDamageSource(DamageTypes.IN_FIRE) && !event.source.isDamageSource(DamageTypes.ON_FIRE)) return
 
 		val entity = event.entity
-		if (entity.hasGene(ModGenes.FIRE_PROOF)) {
+		if (entity.hasEffectiveGene(ModGenes.FIRE_PROOF)) {
 			entity.clearFire()
 			event.isInvulnerable = true
 		}
@@ -60,7 +60,7 @@ object DamageGenes {
 		if (!event.source.isDamageSource(DamageTypes.LAVA)) return
 
 		val entity = event.entity
-		if (entity.hasGene(ModGenes.LAVA_PROOF)) {
+		if (entity.hasEffectiveGene(ModGenes.LAVA_PROOF)) {
 			event.isInvulnerable = true
 		}
 	}
@@ -69,7 +69,7 @@ object DamageGenes {
 		if (!event.source.isDamageSource(NeoForgeMod.POISON_DAMAGE)) return
 
 		val entity = event.entity
-		if (entity.hasGene(ModGenes.POISON_IMMUNITY)) {
+		if (entity.hasEffectiveGene(ModGenes.POISON_IMMUNITY)) {
 			entity.removeEffect(MobEffects.POISON)
 			event.isInvulnerable = true
 		}
@@ -83,7 +83,7 @@ object DamageGenes {
 
 	fun handleJohnny(event: LivingDamageEvent.Pre) {
 		val attacker = event.container.source.entity as? LivingEntity ?: return
-		if (!attacker.hasGene(ModGenes.JOHNNY)) return
+		if (!attacker.hasEffectiveGene(ModGenes.JOHNNY)) return
 
 		val weaponIsAxe = attacker.mainHandItem.item.canPerformAction(attacker.mainHandItem, ItemAbilities.AXE_DIG)
 		if (!weaponIsAxe) return
@@ -96,8 +96,8 @@ object DamageGenes {
 		if (attacker.mainHandItem.isNotEmpty()) return
 
 		val clawsLevel = when {
-			attacker.hasGene(ModGenes.CLAWS_TWO) -> 2
-			attacker.hasGene(ModGenes.CLAWS) -> 1
+			attacker.hasEffectiveGene(ModGenes.CLAWS_TWO) -> 2
+			attacker.hasEffectiveGene(ModGenes.CLAWS) -> 1
 			else -> return
 		}
 
@@ -109,7 +109,7 @@ object DamageGenes {
 
 	fun handleWebDefense(event: LivingDamageEvent.Post) {
 		val victim = event.entity
-		if (!victim.hasGene(ModGenes.WEB_DEFENSE)) return
+		if (!victim.hasEffectiveGene(ModGenes.WEB_DEFENSE)) return
 
 		val attacker = event.source.entity as? LivingEntity ?: return
 		val level = attacker.level()
@@ -131,7 +131,7 @@ object DamageGenes {
 
 		if (attacker == victim) return
 
-		if (!attacker.hasGene(ModGenes.WITHER_HIT)) return
+		if (!attacker.hasEffectiveGene(ModGenes.WITHER_HIT)) return
 
 		val witherEffect = MobEffectInstance(
 			MobEffects.WITHER,
@@ -151,7 +151,7 @@ object DamageGenes {
 		val targetChestplateMissingOrLeather = chestPlate.isEmpty || chestPlate.isItem(Items.LEATHER_CHESTPLATE)
 		if (!targetChestplateMissingOrLeather) return
 
-		if (!target.hasGene(ModGenes.THORNS)) return
+		if (!target.hasEffectiveGene(ModGenes.THORNS)) return
 
 		if (!target.random.chance(ServerConfig.CONFIG.thornsChance.get())) return
 
@@ -168,8 +168,8 @@ object DamageGenes {
 		if (attacker.mainHandItem.isNotEmpty()) return
 
 		val clawsLevel = when {
-			attacker.hasGene(ModGenes.CLAWS_TWO) -> 2
-			attacker.hasGene(ModGenes.CLAWS) -> 1
+			attacker.hasEffectiveGene(ModGenes.CLAWS_TWO) -> 2
+			attacker.hasEffectiveGene(ModGenes.CLAWS) -> 1
 			else -> return
 		}
 
@@ -193,7 +193,7 @@ object DamageGenes {
 		if (!event.source.isDirect) return
 
 		val attacker = event.source.entity as? LivingEntity ?: return
-		if (!attacker.hasGene(ModGenes.CHILLING)) return
+		if (!attacker.hasEffectiveGene(ModGenes.CHILLING)) return
 
 		if (!attacker.random.chance(ServerConfig.CONFIG.chillChance.get())) return
 

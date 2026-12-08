@@ -1,6 +1,6 @@
 package dev.aaronhowser.mods.geneticsresequenced.client.renderer
 
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ClientConfig
 import dev.aaronhowser.mods.geneticsresequenced.gene.behavior.OtherGenes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
@@ -13,7 +13,7 @@ object GeneRenderChanges {
 		if (!ClientConfig.CONFIG.doesCringeShake.get()) return
 
 		val entity = event.entity
-		if (!entity.hasGene(ModGenes.CRINGE)) return
+		if (!entity.hasEffectiveGene(ModGenes.CRINGE)) return
 
 		val shakeAmplitude = ClientConfig.CONFIG.cringeShakeAmplitude.get()
 		val shakeSpeed = ClientConfig.CONFIG.cringeShakeSpeed.get().toFloat()
@@ -33,7 +33,7 @@ object GeneRenderChanges {
 		if (!ClientConfig.CONFIG.doesCringeShake.get()) return
 
 		val entity = event.entity
-		if (!entity.hasGene(ModGenes.CRINGE)) return
+		if (!entity.hasEffectiveGene(ModGenes.CRINGE)) return
 
 		event.poseStack.popPose()
 	}

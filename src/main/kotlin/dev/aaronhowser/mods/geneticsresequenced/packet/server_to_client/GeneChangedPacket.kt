@@ -5,9 +5,6 @@ import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.addGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.removeGene
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
-import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isGene
-import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
-import dev.aaronhowser.mods.geneticsresequenced.util.ClientUtil
 import net.minecraft.core.Holder
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
@@ -31,12 +28,6 @@ data class GeneChangedPacket(
 		} else {
 			entity.removeGene(geneHolder)
 		}
-
-		if (this.geneHolder.isGene(ModGenes.CRINGE)) {
-			ClientUtil.handleCringe(wasAdded)
-		}
-
-		geneHolder.value().setAttributeModifiers(entity, wasAdded)
 	}
 
 	override fun type(): CustomPacketPayload.Type<GeneChangedPacket> = TYPE
