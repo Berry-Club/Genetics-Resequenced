@@ -17,6 +17,7 @@ import dev.aaronhowser.mods.geneticsresequenced.registry.ModEntityTypes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModItems
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModMenuTypes
 import dev.aaronhowser.mods.geneticsresequenced.util.ClientUtil
+import dev.aaronhowser.mods.geneticsresequenced.util.CringeHandler
 import net.minecraft.client.model.HumanoidModel
 import net.minecraft.client.renderer.entity.EntityRenderers
 import net.minecraft.client.renderer.item.ItemProperties
@@ -67,13 +68,13 @@ object ClientEvents {
 
 	@SubscribeEvent
 	fun onClientTick(event: ClientTickEvent.Post) {
-		ClientUtil.updateCringeLanguage()
+		CringeHandler.updateCringeLanguage()
 	}
 
 	@SubscribeEvent
 	fun onLeaveServer(event: ClientPlayerNetworkEvent.LoggingOut) {
 		ClientUtil.addSkinLayersBack()
-		ClientUtil.resetCringeLanguage()
+		CringeHandler.resetCringeLanguage()
 	}
 
 	@SubscribeEvent
