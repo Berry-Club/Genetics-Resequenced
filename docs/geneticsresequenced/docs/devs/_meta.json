@@ -1,6 +1,7 @@
 {
 	"custom_genes.mdx": "Custom Genes",
 	"gene_tags.mdx": "Gene Tags",
+	"gene_overrides.mdx": "Gene Overrides",
 	"new_attributes.mdx": "New Attributes",
 	"kubejs.mdx": "KubeJS"
 }

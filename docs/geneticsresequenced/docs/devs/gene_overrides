@@ -1,0 +1,15 @@
+# Gene overrides
+
+Use the `overriding_genes` data map at `data/geneticsresequenced/data_maps/geneticsresequenced/gene/overriding_genes.json` to suppress a Gene's effects while an entity also has an overriding Gene. Both permanent and temporary Genes can define or receive overrides. The suppressed Gene stays with the entity and can take effect again when the override ends.
+
+Each key in `values` is the id of the overriding Gene, and its value lists the Gene ids it suppresses. For example, Speed II overrides Speed by default.
+
+```json
+{
+  "values": {
+    "geneticsresequenced:speed_2": [
+      "geneticsresequenced:speed"
+    ]
+  }
+}
+```
