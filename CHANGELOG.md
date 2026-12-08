@@ -16,8 +16,7 @@
 
 ### Fixed
 
-- Upped the duration of Night Vision from 10 seconds to 20 (#105)
-	- Apparently night vision flashing happens at exactly 10 seconds, which is perfectly inconvenient
+- The Night Vision Gene no longer actually gives the mob effect, it now uses a mixin (#105)
 
 # 1.15.0
 
