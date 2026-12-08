@@ -5,7 +5,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "The $(d)Night Vision$() Gene gives entities the $(9)Night Vision effect$().$(br2)This Gene $(c)cannot be given to mobs$()."
+      "text": "The $(d)Night Vision$() Gene lets players see in the dark without actually applying the Night Vision potion effect."
     },
     {
       "type": "patchouli:text",

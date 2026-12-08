@@ -55,7 +55,7 @@ object ModInfoLang {
 		addGeneInfo(ModGenes.MOB_SIGHT, "Gives all nearby entities the Glowing potion effect.")
 		addGeneInfo(ModGenes.MORE_HEARTS, "Gives you 10 additional hearts.")
 		addGeneInfo(ModGenes.MORE_HEARTS_TWO, "Gives you 10 MORE additional hearts.")
-		addGeneInfo(ModGenes.NIGHT_VISION, "Gives you the Night Vision potion effect.")
+		addGeneInfo(ModGenes.NIGHT_VISION, "Lets you see in the dark without applying the Night Vision potion effect.")
 		addGeneInfo(ModGenes.NO_FALL_DAMAGE, "Makes you immune to fall damage.")
 		addGeneInfo(ModGenes.NO_HUNGER, "Prevents your hunger from going below halfway.")
 		addGeneInfo(ModGenes.POISON_IMMUNITY, "Automatically removes Poison.")

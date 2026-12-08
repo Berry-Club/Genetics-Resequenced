@@ -639,10 +639,7 @@ object GenesPatchouliCategory {
 			icon = OtherUtil.getPotionStack(Potions.NIGHT_VISION)
 		) {
 			textPage(
-				text = doubleSpacedLines(
-					"The ${major("Night Vision")} Gene gives entities the ${minor("Night Vision effect")}.",
-					"This Gene ${bad("cannot be given to mobs")}."
-				)
+				text = "The ${major("Night Vision")} Gene lets players see in the dark without applying the Night Vision potion effect."
 			)
 
 			defaultWeightPages(

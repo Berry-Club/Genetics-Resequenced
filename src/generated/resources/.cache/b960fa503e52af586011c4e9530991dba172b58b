@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-07T21:55:28.4652006	Patchouli Book: guide
+// 1.21.1	2026-12-07T22:09:48.9442312	Patchouli Book: guide
 cac9f7a01831f458d1bc244fa3dda60c6fdb83b1 assets/geneticsresequenced/patchouli_books/guide/en_us/categories/blocks.json
 d66fb8b49059aea6c58760b2ae4d4c2719474605 assets/geneticsresequenced/patchouli_books/guide/en_us/categories/genes.json
 08e6b5018a3eda9e1fa6a4392fed66d815888c33 assets/geneticsresequenced/patchouli_books/guide/en_us/categories/genes/negative.json
@@ -64,7 +64,7 @@ b87d940e15766b962fc8e27a0ef8cf9067d9a3cd assets/geneticsresequenced/patchouli_bo
 523fa5c2aa5ed4a4e47a3b1f39d44533a0314001 assets/geneticsresequenced/patchouli_books/guide/en_us/entries/genes/negative/weaving.json
 70a6f5b98295d66d968b446807e6fdfaad03bea7 assets/geneticsresequenced/patchouli_books/guide/en_us/entries/genes/negative/wind_charged.json
 920f2d02e849b3303e1143b94dc91679be322e14 assets/geneticsresequenced/patchouli_books/guide/en_us/entries/genes/negative/wither.json
-3e16a1756b768db66dba0e94126325aa29adad6a assets/geneticsresequenced/patchouli_books/guide/en_us/entries/genes/night_vision.json
+ea90a57bd6d4a6276fb8cdd89d1cfcebde19ea0d assets/geneticsresequenced/patchouli_books/guide/en_us/entries/genes/night_vision.json
 138b203bdc831a439f9727e5476eae9a22ecbd9e assets/geneticsresequenced/patchouli_books/guide/en_us/entries/genes/no_fall_damage.json
 2148ae21c95a52a7e89ebb140eb9d3b77e97e672 assets/geneticsresequenced/patchouli_books/guide/en_us/entries/genes/no_hunger.json
 be49b4fa8d6ab9c422892429c78e3a83c69d3895 assets/geneticsresequenced/patchouli_books/guide/en_us/entries/genes/photosynthesis.json
