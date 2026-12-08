@@ -3,7 +3,6 @@ package dev.aaronhowser.mods.geneticsresequenced.gene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.permanentGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.attachment.TemporaryGenesData.Companion.temporaryGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
-import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isGene
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModAttachmentTypes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
 import net.minecraft.core.Holder
@@ -66,11 +65,6 @@ object GeneExtensions {
 
 		val holder = ModGenes.fromResourceKey(registryAccess(), geneKey) ?: return false
 		return this.hasGene(holder)
-	}
-
-	@JvmStatic
-	fun Collection<Holder<Gene>>.containsGene(geneKey: ResourceKey<Gene>): Boolean {
-		return any { it.isGene(geneKey) }
 	}
 
 }

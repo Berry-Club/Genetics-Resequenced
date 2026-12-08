@@ -9,14 +9,11 @@ import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModLanguageProvider.Companion.toComponent
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModMessageLang
 import dev.aaronhowser.mods.geneticsresequenced.entity.SupportSlime
-import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
-import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.containsGene
 import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.hasEffectiveGene
 import dev.aaronhowser.mods.geneticsresequenced.packet.server_to_client.NarratorPacket
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
 import kotlin.random.Random
 import net.minecraft.core.BlockPos
-import net.minecraft.core.Holder
 import net.minecraft.network.chat.Component
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.Entity
@@ -155,8 +152,8 @@ object OtherGenes {
 		}
 	}
 
-	fun handleWallClimbing(player: Player, genes: Set<Holder<Gene>>) {
-		if (!genes.containsGene(ModGenes.WALL_CLIMBING)) return
+	fun handleWallClimbing(player: Player) {
+		if (!player.hasEffectiveGene(ModGenes.WALL_CLIMBING)) return
 
 		if (player.horizontalCollision || player.minorHorizontalCollision) {
 			player.setDeltaMovement(

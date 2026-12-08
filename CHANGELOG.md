@@ -5,14 +5,14 @@
 - Added a new data map for Overriding Genes
 	- If you have X and Y, but X overrides Y, then only X is applied
 	- This is mostly for like Speed 2 which overrides Speed 1 etc
+- Effective Genes are now cached
+	- This is stored as a new EffectiveGenesCache entity attachment, that is not synced or saved.
+	- It works alongside the existing Gene and Temporary Gene attachments
+	- The cache is invalidated on Genes changing, as well as the datapack reloading
 - Added `GenesData.getEffectiveGenes(livingEntity)`
 	- `getActiveGenes` returns the list of all permanent genes and all temporary genes
 	- `getEffectiveGenes` returns only the Genes that are both not disabled and also not overridden
 - Likewise, added `GenesData.hasEffectiveGene(gene)`
-- Effective Genes are now cached
-	- This is stored as a new EffectiveGenesCache entity attachment, that is not synced or saved.
-    - It works alongside the existing Gene and Temporary Gene attachments
-    - The cache is invalidated on Genes changing, as well as the datapack reloading
 
 ### Fixed
 
