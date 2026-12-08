@@ -5,7 +5,6 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isHolder
 import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
 import dev.aaronhowser.mods.geneticsresequenced.attachment.TemporaryGenesData.Companion.temporaryGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
-import dev.aaronhowser.mods.geneticsresequenced.datamap.OverridingGenes
 import dev.aaronhowser.mods.geneticsresequenced.event.custom.GeneChangeEvent
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
@@ -51,9 +50,9 @@ data class GenesData(
 
 		@JvmStatic
 		var LivingEntity.permanentGeneHolders: Set<Holder<Gene>>
-			get() = this.getData(ModAttachmentTypes.GENE_CONTAINER).genes.toSet()
+			get() = this.getData(ModAttachmentTypes.GENES).genes.toSet()
 			private set(value) {
-				this.setData(ModAttachmentTypes.GENE_CONTAINER, GenesData(value))
+				this.setData(ModAttachmentTypes.GENES, GenesData(value))
 			}
 
 		@JvmStatic
@@ -63,21 +62,7 @@ data class GenesData(
 
 		@JvmStatic
 		fun LivingEntity.getEffectiveGenes(): Set<Holder<Gene>> {
-			val effectiveGenes = mutableSetOf<Holder<Gene>>()
-			val overriddenGenes = mutableSetOf<Holder<Gene>>()
-
-			for (geneHolder in this.getActiveGenes()) {
-				if (geneHolder.isDisabled) continue
-
-				effectiveGenes.add(geneHolder)
-				val overrides = geneHolder.getData(OverridingGenes.DATA_MAP) ?: continue
-				for (overriddenGene in overrides.inferiorGenes) {
-					if (overriddenGene != geneHolder) overriddenGenes.add(overriddenGene)
-				}
-			}
-
-			effectiveGenes.removeAll(overriddenGenes)
-			return effectiveGenes
+			return this.getData(ModAttachmentTypes.EFFECTIVE_GENES).getGenes(this)
 		}
 
 		@JvmStatic

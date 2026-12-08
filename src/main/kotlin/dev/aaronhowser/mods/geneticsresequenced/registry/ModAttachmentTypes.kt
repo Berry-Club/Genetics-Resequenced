@@ -1,6 +1,7 @@
 package dev.aaronhowser.mods.geneticsresequenced.registry
 
 import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
+import dev.aaronhowser.mods.geneticsresequenced.attachment.EffectiveGenesCache
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData
 import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory
@@ -16,7 +17,7 @@ object ModAttachmentTypes {
 	val ATTACHMENT_TYPES_REGISTRY: DeferredRegister<AttachmentType<*>> =
 		DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, GeneticsResequenced.MOD_ID)
 
-	val GENE_CONTAINER: DeferredHolder<AttachmentType<*>, AttachmentType<GenesData>> =
+	val GENES: DeferredHolder<AttachmentType<*>, AttachmentType<GenesData>> =
 		register(
 			"genes",
 			AttachmentType
@@ -34,6 +35,12 @@ object ModAttachmentTypes {
 				.serialize(TemporaryGenesData.CODEC)
 				.sync(TemporaryGenesData.STREAM_CODEC)
 				.build()
+		)
+
+	val EFFECTIVE_GENES: DeferredHolder<AttachmentType<*>, AttachmentType<EffectiveGenesCache>> =
+		register(
+			"effective_genes",
+			AttachmentType.builder(::EffectiveGenesCache).build()
 		)
 
 	val KEPT_INVENTORY: DeferredHolder<AttachmentType<*>, AttachmentType<KeptInventory>> =

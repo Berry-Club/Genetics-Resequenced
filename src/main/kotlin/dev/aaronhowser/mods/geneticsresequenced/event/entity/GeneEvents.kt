@@ -5,6 +5,7 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.withHoverText
 import dev.aaronhowser.mods.aaron.scheduler.SchedulerExtensions.scheduleTaskInTicks
 import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
 import dev.aaronhowser.mods.geneticsresequenced.advancement.ModAdvancements
+import dev.aaronhowser.mods.geneticsresequenced.attachment.EffectiveGenesCache
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getEffectiveGenes
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.permanentGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.removeGene
@@ -29,6 +30,8 @@ import net.minecraft.world.entity.LivingEntity
 import net.neoforged.bus.api.EventPriority
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
+import net.neoforged.neoforge.event.TagsUpdatedEvent
+import net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent
 
 @EventBusSubscriber(
 	modid = GeneticsResequenced.MOD_ID
@@ -119,6 +122,18 @@ object GeneEvents {
 		if (entity is ServerPlayer && geneHolder.isGene(ModGenes.WOOLY)) {
 			val packet = ShearedPacket(removingSkin = false)
 			packet.messagePlayer(entity)
+		}
+	}
+
+	@SubscribeEvent
+	fun onTagsUpdated(event: TagsUpdatedEvent) {
+		EffectiveGenesCache.invalidateAll()
+	}
+
+	@SubscribeEvent
+	fun onDataMapsUpdated(event: DataMapsUpdatedEvent) {
+		if (event.registryKey == ModGenes.GENE_REGISTRY_KEY) {
+			EffectiveGenesCache.invalidateAll()
 		}
 	}
 
