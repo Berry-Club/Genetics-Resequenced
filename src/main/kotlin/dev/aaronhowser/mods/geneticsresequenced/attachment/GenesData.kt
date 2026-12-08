@@ -84,7 +84,7 @@ data class GenesData(
 		@OptIn(ExperimentalContracts::class)
 		fun Entity.hasEffectiveGene(gene: Holder<Gene>): Boolean {
 			contract { returns(true) implies (this@hasEffectiveGene is LivingEntity) }
-			if (!this.hasGene(gene)) return false
+			if (this !is LivingEntity) return false
 			return gene in this.getEffectiveGenes()
 		}
 
@@ -225,14 +225,12 @@ data class GenesData(
 		}
 
 		@JvmStatic
-		fun Collection<Holder<Gene>>.hasGene(registries: HolderLookup.Provider, geneKey: ResourceKey<Gene>): Boolean {
-			val holder = ModGenes.fromResourceKey(registries, geneKey) ?: return false
-			return this.hasGene(holder)
-		}
+		fun Collection<Holder<Gene>>.containsGene(geneKey: ResourceKey<Gene>): Boolean {
+			for (geneHolder in this) {
+				if (geneHolder.key == geneKey) return true
+			}
 
-		@JvmStatic
-		fun Collection<Holder<Gene>>.hasGene(gene: Holder<Gene>): Boolean {
-			return !gene.isDisabled && gene in this
+			return false
 		}
 
 		@JvmStatic

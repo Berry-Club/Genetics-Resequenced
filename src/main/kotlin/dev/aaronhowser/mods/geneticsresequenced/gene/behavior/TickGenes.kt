@@ -4,8 +4,8 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isEntity
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isItem
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.getEffectiveGenes
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.containsGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
 import dev.aaronhowser.mods.geneticsresequenced.block_entity.AntiFieldBlockEntity
 import dev.aaronhowser.mods.geneticsresequenced.config.ClientConfig
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
@@ -92,7 +92,7 @@ object TickGenes {
 	}
 
 	private fun handleBioluminescence(entity: LivingEntity, genes: Set<Holder<Gene>>) {
-		if (!genes.hasGene(entity.registryAccess(), ModGenes.BIOLUMINESCENCE)) return
+		if (!genes.containsGene(ModGenes.BIOLUMINESCENCE)) return
 		if (entity.tickCount % ServerConfig.CONFIG.bioluminescenceCooldown.get() != 0) return
 
 		val level = entity.level()
@@ -111,7 +111,7 @@ object TickGenes {
 		if (entity !is Player) return
 		if (entity.tickCount % ServerConfig.CONFIG.photosynthesisCooldown.get() != 0) return
 
-		if (!genes.hasGene(entity.registryAccess(), ModGenes.PHOTOSYNTHESIS)) return
+		if (!genes.containsGene(ModGenes.PHOTOSYNTHESIS)) return
 
 		val foodData = entity.foodData
 		if (!foodData.needsFood()) return
@@ -239,7 +239,7 @@ object TickGenes {
 
 	private fun handleNoHunger(player: Player, genes: Set<Holder<Gene>>) {
 		if (player.tickCount % ServerConfig.CONFIG.noHungerCooldown.get() != 0) return
-		if (!genes.hasGene(player.registryAccess(), ModGenes.NO_HUNGER)) return
+		if (!genes.containsGene(ModGenes.NO_HUNGER)) return
 
 		val foodData = player.foodData
 		foodData.foodLevel = max(foodData.foodLevel, ServerConfig.CONFIG.noHungerMinimum.get())
@@ -248,7 +248,7 @@ object TickGenes {
 	private fun handleItemMagnet(player: Player, genes: Set<Holder<Gene>>) {
 		if (player.isCrouching || player.isDeadOrDying || player.isSpectator) return
 		if (player.tickCount % ServerConfig.CONFIG.itemMagnetCooldown.get() != 0) return
-		if (!genes.hasGene(player.registryAccess(), ModGenes.ITEM_MAGNET)) return
+		if (!genes.containsGene(ModGenes.ITEM_MAGNET)) return
 		if (AntiFieldOrbItem.isActiveForPlayer(player)) return
 
 		val nearbyItems = player.level().getEntitiesOfClass(
@@ -284,7 +284,7 @@ object TickGenes {
 	private fun handleXpMagnet(player: Player, genes: Set<Holder<Gene>>) {
 		if (player.isCrouching || player.isDeadOrDying || player.isSpectator) return
 		if (player.tickCount % ServerConfig.CONFIG.xpMagnetCooldown.get() != 0) return
-		if (!genes.hasGene(player.registryAccess(), ModGenes.XP_MAGNET)) return
+		if (!genes.containsGene(ModGenes.XP_MAGNET)) return
 		if (AntiFieldOrbItem.isActiveForPlayer(player)) return
 
 		val nearbyXpOrbs = player.level().getEntitiesOfClass(

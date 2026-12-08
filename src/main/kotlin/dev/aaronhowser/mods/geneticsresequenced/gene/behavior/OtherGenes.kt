@@ -5,8 +5,8 @@ import dev.aaronhowser.mods.aaron.misc.AaronExtensions.chance
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.isBlock
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.random
 import dev.aaronhowser.mods.aaron.scheduler.SchedulerExtensions.scheduleTaskInTicks
+import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.containsGene
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasEffectiveGene
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.hasGene
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModLanguageProvider.Companion.toComponent
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModMessageLang
@@ -156,7 +156,7 @@ object OtherGenes {
 	}
 
 	fun handleWallClimbing(player: Player, genes: Set<Holder<Gene>>) {
-		if (!genes.hasGene(player.registryAccess(), ModGenes.WALL_CLIMBING)) return
+		if (!genes.containsGene(ModGenes.WALL_CLIMBING)) return
 
 		if (player.horizontalCollision || player.minorHorizontalCollision) {
 			player.setDeltaMovement(

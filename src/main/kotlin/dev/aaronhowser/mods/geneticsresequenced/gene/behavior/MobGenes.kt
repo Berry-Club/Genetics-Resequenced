@@ -6,9 +6,7 @@ import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.h
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData.Companion.permanentGeneHolders
 import dev.aaronhowser.mods.geneticsresequenced.entity.goals.FrenzyMeleeAttackGoal
 import dev.aaronhowser.mods.geneticsresequenced.entity.goals.FrenzyTargetGoal
-import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
-import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes.getHolderOrThrow
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.entity.EntitySelector
 import net.minecraft.world.entity.LivingEntity
@@ -79,9 +77,6 @@ object MobGenes {
 	fun giveFrenzyGoals(mob: Mob) {
 		if (mob !is PathfinderMob) return
 
-		val frenzyGene = ModGenes.FRENZIED.getHolderOrThrow(mob.registryAccess())
-		if (frenzyGene.isDisabled) return
-
 		val alreadyHasFrenzyTargetGoal = mob.targetSelector.availableGoals.any { it.goal is FrenzyTargetGoal<*> }
 		if (!alreadyHasFrenzyTargetGoal) {
 			mob.targetSelector.addGoal(
@@ -116,7 +111,6 @@ object MobGenes {
 		val allGenes = ModGenes.getAllGeneHolders(entity.registryAccess())
 
 		for (gene in allGenes) {
-			if (gene.isDisabled) continue
 			val cowardTag = gene.value().scaresEntitiesWithTag.getOrNull() ?: continue
 
 			if (!entity.isEntity(cowardTag)) continue

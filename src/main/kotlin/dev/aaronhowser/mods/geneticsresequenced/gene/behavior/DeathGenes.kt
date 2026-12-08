@@ -10,7 +10,6 @@ import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory.Compani
 import dev.aaronhowser.mods.geneticsresequenced.compatibility.curios.KeepCurioInventory
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.entity.SupportSlime
-import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModAttributes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
 import net.minecraft.server.level.ServerPlayer
@@ -182,9 +181,9 @@ object DeathGenes {
 	}
 
 	fun handleExperienced(event: LivingExperienceDropEvent) {
-		if (ModGenes.EXPERIENCED.isDisabled(event.entity.registryAccess())) return
-
 		val entity = event.entity
+		if (!entity.hasEffectiveGene(ModGenes.EXPERIENCED)) return
+
 		val multiplier = entity.getAttributeValue(ModAttributes.XP_DROP_MULTIPLIER)
 		event.droppedExperience = Mth.ceil(event.droppedExperience * multiplier)
 	}
