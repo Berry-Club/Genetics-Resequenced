@@ -422,13 +422,7 @@ object ModGeneProvider : RegistrySetBuilder() {
 		context.register(
 			ModGenes.NIGHT_VISION,
 			makeGene(
-				dnaPointsRequired = 16,
-				potionDetails = listOf(
-					PotionDetails(
-						effect = MobEffects.NIGHT_VISION,
-						duration = 400
-					)
-				)
+				dnaPointsRequired = 16
 			)
 		)
 
