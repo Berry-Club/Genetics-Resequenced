@@ -6,6 +6,7 @@ import dev.aaronhowser.mods.geneticsresequenced.command.ModCommands
 import dev.aaronhowser.mods.geneticsresequenced.data.EntityGenes
 import dev.aaronhowser.mods.geneticsresequenced.data.GeneRequirements
 import dev.aaronhowser.mods.geneticsresequenced.entity.SupportSlime
+import dev.aaronhowser.mods.geneticsresequenced.datamap.OverridingGenes
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
 import dev.aaronhowser.mods.geneticsresequenced.packet.ModPacketHandler
 import dev.aaronhowser.mods.geneticsresequenced.recipe.BrewingRecipes
@@ -24,6 +25,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 import net.neoforged.neoforge.registries.DataPackRegistryEvent
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent
 
 @EventBusSubscriber(
 	modid = GeneticsResequenced.MOD_ID
@@ -38,6 +40,11 @@ object CommonEvents {
 	@SubscribeEvent
 	fun onRegisterBrewingRecipes(event: RegisterBrewingRecipesEvent) {
 		BrewingRecipes.setRecipes(event)
+	}
+
+	@SubscribeEvent
+	fun onRegisterDataMapTypes(event: RegisterDataMapTypesEvent) {
+		event.register(OverridingGenes.DATA_MAP)
 	}
 
 	@SubscribeEvent

@@ -1,9 +1,15 @@
 # 1.16.0
 
+### Changed
+
+- Added a new data map for Overriding Genes
+	- If you have X and Y, but X overrides Y, then only X is applied
+	- This is mostly for like Speed 2 which overrides Speed 1 etc
+
 ### Fixed
 
 - Upped the duration of Night Vision from 10 seconds to 20 (#105)
-  - Apparently night vision flashing happens at exactly 10 seconds, which is perfectly inconvenient
+	- Apparently night vision flashing happens at exactly 10 seconds, which is perfectly inconvenient
 
 # 1.15.0
 

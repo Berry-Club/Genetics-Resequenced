@@ -50,6 +50,11 @@ object ModDataGen {
 		val lookupWithDatapack = datapackRegistrySets.registryProvider
 
 		generator.addProvider(
+			event.includeServer(),
+			ModDataMapProvider(output, lookupWithDatapack)
+		)
+
+		generator.addProvider(
 			event.includeClient(),
 			ModItemModelProvider(output, existingFileHelper)
 		)

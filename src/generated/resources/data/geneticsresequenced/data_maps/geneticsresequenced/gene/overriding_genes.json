@@ -1,0 +1,33 @@
+{
+  "values": {
+    "geneticsresequenced:haste_2": [
+      "geneticsresequenced:haste"
+    ],
+    "geneticsresequenced:poison_4": [
+      "geneticsresequenced:poison"
+    ],
+    "geneticsresequenced:regeneration_4": [
+      "geneticsresequenced:regeneration"
+    ],
+    "geneticsresequenced:resistance_2": [
+      "geneticsresequenced:resistance"
+    ],
+    "geneticsresequenced:slowness_4": [
+      "geneticsresequenced:slowness"
+    ],
+    "geneticsresequenced:slowness_6": [
+      "geneticsresequenced:slowness",
+      "geneticsresequenced:slowness_4"
+    ],
+    "geneticsresequenced:speed_2": [
+      "geneticsresequenced:speed"
+    ],
+    "geneticsresequenced:speed_4": [
+      "geneticsresequenced:speed",
+      "geneticsresequenced:speed_2"
+    ],
+    "geneticsresequenced:strength_2": [
+      "geneticsresequenced:strength"
+    ]
+  }
+}

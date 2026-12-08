@@ -12,16 +12,15 @@ import dev.aaronhowser.mods.geneticsresequenced.datagen.datapack.ModDamageTypePr
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModLanguageProvider.Companion.toComponent
 import dev.aaronhowser.mods.geneticsresequenced.datagen.lang.ModTooltipLang
 import dev.aaronhowser.mods.geneticsresequenced.datagen.tag.ModItemTagsProvider
+import dev.aaronhowser.mods.geneticsresequenced.datamap.OverridingGenes
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isGene
 import dev.aaronhowser.mods.geneticsresequenced.item.AntiFieldOrbItem
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModBlocks
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
-import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes.getHolderOrThrow
 import net.minecraft.ChatFormatting
 import net.minecraft.core.Holder
-import net.minecraft.resources.ResourceKey
 import net.minecraft.tags.EntityTypeTags
 import net.minecraft.world.effect.MobEffects
 import net.minecraft.world.entity.*
@@ -167,36 +166,21 @@ object TickGenes {
 		)
 	}
 
-	private val GENE_INFERIORITY_MAP: Map<ResourceKey<Gene>, List<ResourceKey<Gene>>> = mapOf(
-		ModGenes.SPEED_FOUR to listOf(ModGenes.SPEED, ModGenes.SPEED_TWO),
-		ModGenes.SPEED_TWO to listOf(ModGenes.SPEED),
-		ModGenes.REGENERATION_FOUR to listOf(ModGenes.REGENERATION),
-		ModGenes.HASTE_TWO to listOf(ModGenes.HASTE),
-		ModGenes.RESISTANCE_TWO to listOf(ModGenes.RESISTANCE),
-		ModGenes.STRENGTH_TWO to listOf(ModGenes.STRENGTH),
-		ModGenes.POISON_FOUR to listOf(ModGenes.POISON),
-		ModGenes.SLOWNESS_FOUR to listOf(ModGenes.SLOWNESS),
-		ModGenes.SLOWNESS_SIX to listOf(ModGenes.SLOWNESS, ModGenes.SLOWNESS_FOUR)
-	)
-
 	private fun handlePotionGenes(
 		entity: LivingEntity,
-		genesWithPotions: MutableList<Holder<Gene>>
+		genesWithPotions: List<Holder<Gene>>
 	) {
 		if (genesWithPotions.isEmpty()) return
 
-		val genesToSkip = mutableListOf<ResourceKey<Gene>>()
-
-		for (geneHolder in genesWithPotions.toList()) {
-			val inferiorGenes = GENE_INFERIORITY_MAP[geneHolder.key] ?: emptyList()
-			for (inferiorGene in inferiorGenes) {
-				genesToSkip.add(inferiorGene)
-			}
+		val inferiorGenes = mutableSetOf<Holder<Gene>>()
+		for (geneHolder in genesWithPotions) {
+			val overridingGenes = geneHolder.getData(OverridingGenes.DATA_MAP) ?: continue
+			inferiorGenes.addAll(overridingGenes.inferiorGenes)
 		}
 
-		genesWithPotions.removeAll(genesToSkip.map { it.getHolderOrThrow(entity.registryAccess()) })
-
 		for (geneHolder in genesWithPotions) {
+			if (geneHolder in inferiorGenes) continue
+
 			for (genePotion in geneHolder.value().potions) {
 				val existingEffect = entity.getEffect(genePotion.effect)
 				if (existingEffect != null && existingEffect.amplifier >= genePotion.amplifier) continue
