@@ -9,10 +9,10 @@
 	- This is stored as a new EffectiveGenesCache entity attachment, that is not synced or saved.
 	- It works alongside the existing Gene and Temporary Gene attachments
 	- The cache is invalidated on Genes changing, as well as the datapack reloading
-- Added `GenesData.getEffectiveGenes(livingEntity)`
+- Added `GeneExtensions.getEffectiveGenes(livingEntity)`
 	- `getActiveGenes` returns the list of all permanent genes and all temporary genes
 	- `getEffectiveGenes` returns only the Genes that are both not disabled and also not overridden
-- Likewise, added `GenesData.hasEffectiveGene(gene)`
+- Likewise, added `GeneExtensions.hasEffectiveGene(gene)`
 
 ### Fixed
 
