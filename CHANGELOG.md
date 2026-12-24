@@ -1,3 +1,9 @@
+# 1.16.1
+
+### Fixed
+
+- Fixed crash when using latest Aaron
+
 # 1.16.0
 
 ### Changed
