@@ -2,7 +2,8 @@
 
 ### Fixed
 
-- Fixed crash when using latest Aaron
+- Fixed crash when using latest Aaron (#106)
+- Fixed the Night Vision gene doing nothing with shaders (#107)
 
 # 1.16.0
 
