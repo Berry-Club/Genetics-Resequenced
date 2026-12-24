@@ -1,32 +1,48 @@
 package dev.aaronhowser.mods.geneticsresequenced.attachment
 
 import com.mojang.serialization.Codec
+import com.mojang.serialization.codecs.RecordCodecBuilder
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModAttachmentTypes
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 
 data class KeptInventory(
-	val stacks: List<ItemStack>
+	val slots: List<ItemStack>,
+	val overflow: List<ItemStack>
 ) {
 
-	constructor() : this(emptyList())
+	constructor() : this(emptyList(), emptyList())
 
 	companion object {
 
+		private val INVENTORY_CODEC: Codec<KeptInventory> =
+			RecordCodecBuilder.create { instance ->
+				instance.group(
+					ItemStack.OPTIONAL_CODEC.listOf()
+						.fieldOf("slots")
+						.forGetter(KeptInventory::slots),
+					ItemStack.CODEC.listOf()
+						.fieldOf("overflow")
+						.forGetter(KeptInventory::overflow)
+				).apply(instance, ::KeptInventory)
+			}
+
+		//TODO: Remove legacy support
 		val CODEC: Codec<KeptInventory> =
-			ItemStack.CODEC.listOf().xmap(::KeptInventory, KeptInventory::stacks)
+			Codec.withAlternative(
+				INVENTORY_CODEC,
+				ItemStack.CODEC.listOf(),
+				::fromLegacyInventory
+			)
 
-		fun Player.saveInventory(list: List<ItemStack>) {
-			this.setData(ModAttachmentTypes.KEPT_INVENTORY, KeptInventory(list))
-		}
+		private fun fromLegacyInventory(stacks: List<ItemStack>): KeptInventory =
+			KeptInventory(emptyList(), stacks)
 
-		fun Player.getSavedInventory(): List<ItemStack> {
-			return this.getData(ModAttachmentTypes.KEPT_INVENTORY).stacks
-		}
-
-		fun Player.clearSavedInventory() {
-			this.setData(ModAttachmentTypes.KEPT_INVENTORY, KeptInventory(emptyList()))
-		}
+		var Player.savedInventory: KeptInventory
+			get() = getData(ModAttachmentTypes.KEPT_INVENTORY)
+			set(value) {
+				setData(ModAttachmentTypes.KEPT_INVENTORY, value)
+			}
 
 	}
 

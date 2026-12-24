@@ -36,6 +36,7 @@ object DeathEvents {
 	}
 
 	@SubscribeEvent(
+		receiveCanceled = true,
 		priority = EventPriority.LOWEST     //In case something else cancels the event after it was saved
 	)
 	fun keepInventoryFailsafe(event: LivingDeathEvent) {

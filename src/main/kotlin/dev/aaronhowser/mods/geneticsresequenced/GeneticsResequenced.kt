@@ -1,5 +1,6 @@
 package dev.aaronhowser.mods.geneticsresequenced
 
+import dev.aaronhowser.mods.geneticsresequenced.compatibility.curios.KeepCurioInventory
 import dev.aaronhowser.mods.geneticsresequenced.compatibility.kubejs.GeneticsJsEventHandler
 import dev.aaronhowser.mods.geneticsresequenced.config.ClientConfig
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
@@ -25,6 +26,10 @@ class GeneticsResequenced(
 
 	init {
 		ModRegistries.register(MOD_BUS)
+
+		if (ModList.get().isLoaded("curios")) {
+			NeoForge.EVENT_BUS.register(KeepCurioInventory)
+		}
 
 		if (ModList.get().isLoaded("kubejs")) {
 			NeoForge.EVENT_BUS.register(GeneticsJsEventHandler)

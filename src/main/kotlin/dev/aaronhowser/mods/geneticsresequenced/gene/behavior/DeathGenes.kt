@@ -3,10 +3,8 @@ package dev.aaronhowser.mods.geneticsresequenced.gene.behavior
 import dev.aaronhowser.mods.aaron.misc.AaronExtensions.nextRange
 import dev.aaronhowser.mods.geneticsresequenced.advancement.ModAdvancements
 import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns
-import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory.Companion.clearSavedInventory
-import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory.Companion.getSavedInventory
-import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory.Companion.saveInventory
-import dev.aaronhowser.mods.geneticsresequenced.compatibility.curios.KeepCurioInventory
+import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory
+import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory.Companion.savedInventory
 import dev.aaronhowser.mods.geneticsresequenced.config.ServerConfig
 import dev.aaronhowser.mods.geneticsresequenced.entity.SupportSlime
 import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.hasEffectiveGene
@@ -21,7 +19,6 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.GameRules
 import net.minecraft.world.level.Level
-import net.neoforged.fml.ModList
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent
 import net.neoforged.neoforge.event.level.ExplosionEvent
@@ -29,41 +26,63 @@ import java.util.*
 
 object DeathGenes {
 
-	//TODO: Test with grave mods
-	fun saveInventory(player: Player) {
+	fun shouldKeepInventory(player: Player): Boolean {
 		val level = player.level()
-		if (level.isClientSide
-			|| level.gameRules.getBoolean(GameRules.RULE_KEEPINVENTORY)
-			|| level.levelData.isHardcore
-		) return
+		return !level.isClientSide
+			&& !level.gameRules.getBoolean(GameRules.RULE_KEEPINVENTORY)
+			&& !level.levelData.isHardcore
+			&& player.hasEffectiveGene(ModGenes.KEEP_INVENTORY)
+	}
 
-		if (!player.hasEffectiveGene(ModGenes.KEEP_INVENTORY)) return
+	fun saveInventory(player: Player) {
+		if (!shouldKeepInventory(player)) return
 
-		val playerItems =
-			(player.inventory.items + player.inventory.armor + player.inventory.offhand).filter { !it.isEmpty }
-
-		player.saveInventory(playerItems)
-
-		val curiosIsLoaded = ModList.get().isLoaded("curios")
-		if (curiosIsLoaded) {
-			KeepCurioInventory.saveCurios(player)
+		val inventory = player.inventory
+		val slots = ArrayList<ItemStack>(inventory.containerSize)
+		for (slot in 0 until inventory.containerSize) {
+			slots.add(inventory.getItem(slot).copy())
 		}
 
-		player.inventory.clearContent()
+		val previous = player.savedInventory
+		val overflow = previous.overflow.toMutableList()
+		for (stack in previous.slots) {
+			if (!stack.isEmpty) overflow.add(stack)
+		}
+
+		player.savedInventory = KeptInventory(slots, overflow)
+		inventory.clearContent()
 	}
 
 	fun returnInventory(player: Player) {
-		val items = player.getSavedInventory()
-		if (items.isEmpty()) return
+		val saved = player.savedInventory
+		if (saved.slots.isEmpty() && saved.overflow.isEmpty()) return
 
-		items.forEach { itemStack: ItemStack ->
-			if (!player.inventory.add(itemStack)) {
-				val itemEntity = ItemEntity(player.level(), player.x, player.y, player.z, itemStack)
-				player.level().addFreshEntity(itemEntity)
+		val inventory = player.inventory
+		val overflow = mutableListOf<ItemStack>()
+		for (slot in saved.slots.indices) {
+			val stack = saved.slots[slot]
+			if (stack.isEmpty) continue
+
+			if (slot < inventory.containerSize && inventory.getItem(slot).isEmpty) {
+				inventory.setItem(slot, stack)
+			} else {
+				overflow.add(stack)
 			}
 		}
 
-		player.clearSavedInventory()
+		overflow.addAll(saved.overflow)
+		val remaining = mutableListOf<ItemStack>()
+		for (stack in overflow) {
+			inventory.add(stack)
+			if (stack.isEmpty) continue
+
+			val droppedItem = ItemEntity(player.level(), player.x, player.y, player.z, stack.copy())
+			if (!player.level().addFreshEntity(droppedItem)) {
+				remaining.add(stack)
+			}
+		}
+
+		player.savedInventory = KeptInventory(emptyList(), remaining)
 	}
 
 	fun handleEmeraldHeart(event: LivingDeathEvent) {

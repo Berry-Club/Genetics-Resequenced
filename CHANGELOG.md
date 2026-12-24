@@ -4,6 +4,7 @@
 
 - Fixed crash when using latest Aaron (#106)
 - Fixed the Night Vision gene doing nothing with shaders (#107)
+- Hopefully fixed problems with the Keep Inventory gene (#55)
 
 # 1.16.0
 
