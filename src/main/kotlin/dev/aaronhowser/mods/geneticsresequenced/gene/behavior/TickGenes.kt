@@ -17,7 +17,6 @@ import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.hasEffective
 import dev.aaronhowser.mods.geneticsresequenced.item.AntiFieldOrbItem
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModBlocks
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
-import kotlin.math.max
 import net.minecraft.ChatFormatting
 import net.minecraft.core.Holder
 import net.minecraft.tags.EntityTypeTags
@@ -32,6 +31,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.LightLayer
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent
+import kotlin.math.max
 
 object TickGenes {
 

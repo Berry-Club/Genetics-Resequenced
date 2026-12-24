@@ -4,14 +4,14 @@ import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconB
 import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconBookItems.geneStack
 import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconBookItems.plasmidStack
 import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconBookText.bad
+import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconBookText.doubleSpacedLines
+import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconBookText.internalLink
 import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconBookText.major
 import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconBookText.minor
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModGenes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModItems
 import dev.aaronhowser.mods.patchoulidatagen.modonomicon.book_element.ModonomiconBook
 import dev.aaronhowser.mods.patchoulidatagen.modonomicon.book_element.ModonomiconBookCategory
-import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconBookText.doubleSpacedLines
-import dev.aaronhowser.mods.geneticsresequenced.datagen.modonomicon.ModonomiconBookText.internalLink
 import net.minecraft.core.HolderLookup
 import net.minecraft.world.entity.EntityType
 

@@ -1,11 +1,7 @@
 package dev.aaronhowser.mods.geneticsresequenced.registry
 
 import dev.aaronhowser.mods.geneticsresequenced.GeneticsResequenced
-import dev.aaronhowser.mods.geneticsresequenced.attachment.EffectiveGenesCache
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GeneCooldowns
-import dev.aaronhowser.mods.geneticsresequenced.attachment.GenesData
-import dev.aaronhowser.mods.geneticsresequenced.attachment.KeptInventory
-import dev.aaronhowser.mods.geneticsresequenced.attachment.TemporaryGenesData
+import dev.aaronhowser.mods.geneticsresequenced.attachment.*
 import net.neoforged.neoforge.attachment.AttachmentType
 import net.neoforged.neoforge.registries.DeferredHolder
 import net.neoforged.neoforge.registries.DeferredRegister

@@ -5,10 +5,10 @@ import dev.aaronhowser.mods.geneticsresequenced.gene.Gene
 import dev.aaronhowser.mods.geneticsresequenced.gene.Gene.Companion.isDisabled
 import dev.aaronhowser.mods.geneticsresequenced.gene.GeneExtensions.getActiveGenes
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModAttachmentTypes
-import java.util.Collections
-import java.util.concurrent.atomic.AtomicLong
 import net.minecraft.core.Holder
 import net.minecraft.world.entity.LivingEntity
+import java.util.*
+import java.util.concurrent.atomic.AtomicLong
 
 class EffectiveGenesCache {
 
