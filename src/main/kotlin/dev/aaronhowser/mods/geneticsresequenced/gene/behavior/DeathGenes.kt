@@ -43,19 +43,12 @@ object DeathGenes {
 			slots.add(inventory.getItem(slot).copy())
 		}
 
-		val previous = player.savedInventory
-		val overflow = previous.overflow.toMutableList()
-		for (stack in previous.slots) {
-			if (!stack.isEmpty) overflow.add(stack)
-		}
-
-		player.savedInventory = KeptInventory(slots, overflow)
+		player.savedInventory = KeptInventory(slots)
 		inventory.clearContent()
 	}
 
 	fun returnInventory(player: Player) {
-		val saved = player.savedInventory
-		if (saved.slots.isEmpty() && saved.overflow.isEmpty()) return
+		val saved = player.savedInventory ?: return
 
 		val inventory = player.inventory
 		val overflow = mutableListOf<ItemStack>()
@@ -70,19 +63,15 @@ object DeathGenes {
 			}
 		}
 
-		overflow.addAll(saved.overflow)
-		val remaining = mutableListOf<ItemStack>()
 		for (stack in overflow) {
 			inventory.add(stack)
 			if (stack.isEmpty) continue
 
 			val droppedItem = ItemEntity(player.level(), player.x, player.y, player.z, stack.copy())
-			if (!player.level().addFreshEntity(droppedItem)) {
-				remaining.add(stack)
-			}
+			player.level().addFreshEntity(droppedItem)
 		}
 
-		player.savedInventory = KeptInventory(emptyList(), remaining)
+		player.savedInventory = null
 	}
 
 	fun handleEmeraldHeart(event: LivingDeathEvent) {

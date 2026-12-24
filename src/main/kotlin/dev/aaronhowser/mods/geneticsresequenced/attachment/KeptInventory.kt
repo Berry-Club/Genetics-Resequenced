@@ -1,31 +1,25 @@
 package dev.aaronhowser.mods.geneticsresequenced.attachment
 
 import com.mojang.serialization.Codec
-import com.mojang.serialization.codecs.RecordCodecBuilder
+import net.minecraft.world.entity.player.Inventory
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModAttachmentTypes
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
+import java.util.Collections
 
 data class KeptInventory(
-	val slots: List<ItemStack>,
-	val overflow: List<ItemStack>
+	val slots: List<ItemStack>
 ) {
 
-	constructor() : this(emptyList(), emptyList())
+	constructor() : this(emptyList())
 
 	companion object {
 
 		private val INVENTORY_CODEC: Codec<KeptInventory> =
-			RecordCodecBuilder.create { instance ->
-				instance.group(
-					ItemStack.OPTIONAL_CODEC.listOf()
-						.fieldOf("slots")
-						.forGetter(KeptInventory::slots),
-					ItemStack.CODEC.listOf()
-						.fieldOf("overflow")
-						.forGetter(KeptInventory::overflow)
-				).apply(instance, ::KeptInventory)
-			}
+			ItemStack.OPTIONAL_CODEC.listOf()
+				.fieldOf("slots")
+				.codec()
+				.xmap(::KeptInventory, KeptInventory::slots)
 
 		//TODO: Remove legacy support
 		val CODEC: Codec<KeptInventory> =
@@ -35,13 +29,18 @@ data class KeptInventory(
 				::fromLegacyInventory
 			)
 
+		// Legacy stacks have no slot information. Put them past the offhand for normal insertion.
 		private fun fromLegacyInventory(stacks: List<ItemStack>): KeptInventory =
-			KeptInventory(emptyList(), stacks)
+			KeptInventory(Collections.nCopies(Inventory.SLOT_OFFHAND + 1, ItemStack.EMPTY) + stacks)
 
-		var Player.savedInventory: KeptInventory
-			get() = getData(ModAttachmentTypes.KEPT_INVENTORY)
+		var Player.savedInventory: KeptInventory?
+			get() = getExistingDataOrNull(ModAttachmentTypes.KEPT_INVENTORY)
 			set(value) {
-				setData(ModAttachmentTypes.KEPT_INVENTORY, value)
+				if (value == null) {
+					removeData(ModAttachmentTypes.KEPT_INVENTORY)
+				} else {
+					setData(ModAttachmentTypes.KEPT_INVENTORY, value)
+				}
 			}
 
 	}
