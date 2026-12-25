@@ -29,9 +29,9 @@ object DeathGenes {
 	fun shouldKeepInventory(player: Player): Boolean {
 		val level = player.level()
 		return !level.isClientSide
-			&& !level.gameRules.getBoolean(GameRules.RULE_KEEPINVENTORY)
-			&& !level.levelData.isHardcore
-			&& player.hasEffectiveGene(ModGenes.KEEP_INVENTORY)
+				&& !level.gameRules.getBoolean(GameRules.RULE_KEEPINVENTORY)
+				&& !level.levelData.isHardcore
+				&& player.hasEffectiveGene(ModGenes.KEEP_INVENTORY)
 	}
 
 	fun saveInventory(player: Player) {

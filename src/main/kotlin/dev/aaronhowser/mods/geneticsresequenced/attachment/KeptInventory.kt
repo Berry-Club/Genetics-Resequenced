@@ -1,11 +1,11 @@
 package dev.aaronhowser.mods.geneticsresequenced.attachment
 
 import com.mojang.serialization.Codec
-import net.minecraft.world.entity.player.Inventory
 import dev.aaronhowser.mods.geneticsresequenced.registry.ModAttachmentTypes
+import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
-import java.util.Collections
+import java.util.*
 
 data class KeptInventory(
 	val slots: List<ItemStack>
